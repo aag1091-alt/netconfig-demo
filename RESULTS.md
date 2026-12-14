@@ -89,28 +89,53 @@ checkpoint.
 
 The efficacy comparison: the **untuned Inkling 2 Mini base** (same
 weights lineage, zero task training, same free tier, same prompts,
-same greedy protocol) against the fine-tuned checkpoints. Full
-generations: `results-base.json`.
+same greedy protocol) against the fine-tuned checkpoints.
 
-| | base (plain) | v71 (ours) | v270 (ours, latest) |
+**Fairness protocol (corrected).** The first base run used the same
+768-token cap as the fine-tuned arms and scored 0/30 — but an audit
+of the saved generations showed 29 of 30 were cut off mid-thinking
+(the fine-tuned models answer in a few hundred tokens, so the cap
+only ever binds the base). That run (`results-base.json`) measured
+the cap as much as the model. The base arm was therefore re-run
+with a **4096-token budget, grading only its final answer channel**
+(`results-base-fair.json`; raw completions saved verbatim). The
+numbers below are the fair run.
+
+| | base (plain, fair) | v71 (ours) | v270 (ours, latest) |
 |---|---|---|---|
 | native format | 0/27 | 27/27 | 27/27 |
 | native applies + intent + preservation | 0/27 | 27/27 | 27/27 |
 | native yangson valid | 0/27 | 27/27 | 27/27 |
+| operator format | 2/3 | 3/3 | 3/3 |
 | operator content | 0/3 | 2/3 | 1/3 |
+| operator applies | 0/3 | 0/3 | 0/3 |
 
-The base model produced **no parseable output at all**: it leaks its
-thinking scaffold into the completion and reasons in prose about
-what the edit should look like instead of emitting it. Its reasoning
-often identifies the right target and value — the knowledge is
-partially there — but nothing it returns can be parsed, applied, or
-validated. The fine-tune is what turns that into a machine-usable
-config edit: 27/27 native edits that apply cleanly and validate
-against the YANG schema.
+Even with room to finish, the base model produced **nothing
+applicable**. Its failures fall into three kinds:
+
+- *Rumination*: on several scenarios it deliberates about the edit
+  format for the full 4096 tokens without converging — second-
+  guessing the envelope ("But 'Each edit names its target list and
+  key' — so maybe…") until the budget runs out mid-sentence.
+- *Invented schema*: when it answers directly, it makes up a
+  plausible envelope — `{"target": "interface/ATM", "key":
+  "route-bridged", "value": "ip"}` — semantically aimed at the
+  right leaf, but not the typed-edit contract, so nothing parses
+  into the pipeline.
+- *Imported idiom*: on the operator prompts it reaches for JSON
+  Patch (RFC 6902) — `{"op": "replace", "path":
+  "/Cisco-IOS-XE-native:native/interface/ucse/0/…", "value":
+  "full"}` — again the right change in the wrong contract.
+
+The pattern is consistent: the base model often *knows* what should
+change; it has no discipline for expressing the change as a
+machine-applicable, schema-valid edit. That discipline is what the
+fine-tune adds — 27/27 native edits that parse, apply, preserve
+everything else, and validate against the YANG schema.
 
 A ChatGPT arm (same prompts, consumer ChatGPT) is set up as a
-6-scenario subset; it is pending a signed-in ChatGPT session in a
-browser this harness can drive.
+6-scenario subset; it is pending completion of a signed-in ChatGPT
+session.
 
 ### Fixes made during this run
 

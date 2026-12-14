@@ -244,6 +244,37 @@ def grade(scn: dict, generated: str) -> dict:
     return g
 
 
+def extract_final_channel(text: str) -> str:
+    """Final-answer extraction for the untuned base arm.
+
+    The plain base model thinks out loud in a scaffold channel
+    before answering. Grading its raw completion conflates the
+    thinking with the answer, so for that arm only we grade the
+    final channel: text after the last content marker when one is
+    present, else the last brace-matched object carrying an
+    "edits" key.
+    """
+    for marker in ("<|content|>", "<|/content_thinking|>",
+                   "<|end_of_thinking|>"):
+        if marker in text:
+            return text.rsplit(marker, 1)[1]
+    idx = text.rfind('"edits"')
+    if idx == -1:
+        return text
+    start = text.rfind("{", 0, idx)
+    if start == -1:
+        return text
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1]
+    return text[start:]
+
+
 def yangson_verdicts(states: dict[str, dict]) -> dict[str, str]:
     home = os.environ.get("NETCONFIG_SLM_HOME")
     if not home:
@@ -298,8 +329,13 @@ async def sample_all(arm: str, scenarios: list[dict]) -> dict[str, str]:
     else:
         client = await service.create_sampling_client(
             model_path=ARMS[arm]).result_async()
-    params = tinker.SamplingParams(max_tokens=768, temperature=0.0,
-                                   stop=stop, seed=1234)
+    # The untuned base model thinks at length before answering; the
+    # fine-tuned checkpoints answer in a few hundred tokens. The base
+    # arm gets a 4096-token budget so the comparison measures its
+    # answers, not the cap (see AUDIT note in RESULTS.md Run 3).
+    params = tinker.SamplingParams(
+        max_tokens=4096 if ARMS[arm] is None else 768,
+        temperature=0.0, stop=stop, seed=1234)
     gens = {}
     for scn in scenarios:
         msgs = [{"role": "user", "content": scn["prompt"]}]
@@ -383,13 +419,19 @@ def main() -> int:
               f"(free tier only, $0)")
         gens = asyncio.run(sample_all(args.arm, scenarios))
 
+    # Base arm fairness: grade the final answer channel, not the
+    # raw completion (the raw text is still what gets saved).
+    fair = args.arm == "base"
+    texts = {k: extract_final_channel(v) if fair else v
+             for k, v in gens.items()}
+
     post_states, results = {}, []
     for scn in scenarios:
-        g = grade(scn, gens[scn["id"]])
+        g = grade(scn, texts[scn["id"]])
         if g["applies"]:
             after = deepcopy(scn["state"])
-            doc = json.loads(gens[scn["id"]][gens[scn["id"]].index("{"):
-                                            gens[scn["id"]].rindex("}") + 1])
+            doc = json.loads(texts[scn["id"]][texts[scn["id"]].index("{"):
+                                            texts[scn["id"]].rindex("}") + 1])
             for e in doc["edits"]:
                 apply_edit(after, e)
             post_states[scn["id"]] = after
@@ -424,8 +466,17 @@ def main() -> int:
               f"{r['yangson']:8}  {g['detail']}")
     print(f"\nbatfish rung: {bf}")
     out = args.out or args.regrade or f"results-{args.arm}.json"
-    Path(out).write_text(json.dumps(
-        {"arm": args.arm, "results": results, "batfish": bf}, indent=1))
+    payload = {"arm": args.arm, "results": results, "batfish": bf}
+    if fair:
+        payload["sampling"] = {
+            "max_tokens": 4096,
+            "final_channel_graded": True,
+            "note": "base arm fairness protocol (RESULTS.md Run 3): "
+                    "the untuned base thinks before answering, so it "
+                    "gets a 4096-token budget and only its final "
+                    "answer channel is graded; raw completions are "
+                    "saved verbatim in each result's 'generated'."}
+    Path(out).write_text(json.dumps(payload, indent=1))
     print(f"wrote {out}")
     return 0
 
