@@ -1,0 +1,458 @@
+{
+ "arm": "v71",
+ "results": [
+  {
+   "id": "native-atm",
+   "track": "native",
+   "title": "ATM: set route-bridged ipv6 -> ip",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/ATM/atm\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/ATM\": {\n     \"name\": \"1/0/2\"\n    }\n   },\n   \"path\": \"/native/interface/ATM/atm/route-bridged\",\n   \"op\": \"set\",\n   \"old\": \"ipv6\",\n   \"new\": \"ip\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-atm-acrsubinterface",
+   "track": "native",
+   "title": "ATM-ACRsubinterface: set route-bridged ip -> ipv6",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/ATM-ACRsubinterface/ATM-ACR/atm\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/ATM-ACRsubinterface/ATM-ACR\": {\n     \"name\": \"1.1/1/1/1\"\n    }\n   },\n   \"path\": \"/native/interface/ATM-ACRsubinterface/ATM-ACR/atm/route-bridged\",\n   \"op\": \"set\",\n   \"old\": \"ip\",\n   \"new\": \"ipv6\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-atm-subinterface",
+   "track": "native",
+   "title": "ATM-subinterface: set route-bridged ip -> ipv6",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/ATM-subinterface/ATM/atm\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/ATM-subinterface/ATM\": {\n     \"name\": \"1.1\"\n    }\n   },\n   \"path\": \"/native/interface/ATM-subinterface/ATM/atm/route-bridged\",\n   \"op\": \"set\",\n   \"old\": \"ip\",\n   \"new\": \"ipv6\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-appgigabitethernet",
+   "track": "native",
+   "title": "AppGigabitEthernet: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/AppGigabitEthernet/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/AppGigabitEthernet\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/AppGigabitEthernet/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-cem-acr",
+   "track": "native",
+   "title": "CEM-ACR: set route-bridged ip -> ipv6",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/CEM-ACR/atm\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/CEM-ACR\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/CEM-ACR/atm/route-bridged\",\n   \"op\": \"set\",\n   \"old\": \"ip\",\n   \"new\": \"ipv6\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-cellular",
+   "track": "native",
+   "title": "Cellular: set vcid None -> 2147483648",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Cellular/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Cellular\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/Cellular/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 2147483648\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-dialer",
+   "track": "native",
+   "title": "Dialer: set priority None -> 0",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Dialer/ospfv3\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Dialer\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Dialer/ospfv3/priority\",\n   \"op\": \"set\",\n   \"new\": 0\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-fastethernet",
+   "track": "native",
+   "title": "FastEthernet: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/FastEthernet/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/FastEthernet\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/FastEthernet/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-fiftygigabitethernet",
+   "track": "native",
+   "title": "FiftyGigabitEthernet: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/FiftyGigabitEthernet/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/FiftyGigabitEthernet\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/FiftyGigabitEthernet/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-fortygigabitethernet",
+   "track": "native",
+   "title": "FortyGigabitEthernet: set startup-vlan None -> 2",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/FortyGigabitEthernet/pnp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/FortyGigabitEthernet\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/FortyGigabitEthernet/pnp/startup-vlan\",\n   \"op\": \"set\",\n   \"new\": 2\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-fourhundredgige",
+   "track": "native",
+   "title": "FourHundredGigE: set rate None -> fast",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/FourHundredGigE/lacp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/FourHundredGigE\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/FourHundredGigE/lacp/rate\",\n   \"op\": \"set\",\n   \"new\": \"fast\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-gigabitethernet",
+   "track": "native",
+   "title": "GigabitEthernet: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/GigabitEthernet\",\n    \"key\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"keys\": {\n    \"/native/interface/GigabitEthernet\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/GigabitEthernet/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-lisp",
+   "track": "native",
+   "title": "LISP: set levels None -> level-1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/LISP/isis/circuit-type\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/LISP\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/LISP/isis/circuit-type/levels\",\n   \"op\": \"set\",\n   \"new\": \"level-1\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-loopback",
+   "track": "native",
+   "title": "Loopback: set priority None -> 0",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Loopback/ospfv3\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Loopback\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Loopback/ospfv3/priority\",\n   \"op\": \"set\",\n   \"new\": 0\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-multilink",
+   "track": "native",
+   "title": "Multilink: set querier-timeout None -> 60",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Multilink/ip/igmp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Multilink\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Multilink/ip/igmp/querier-timeout\",\n   \"op\": \"set\",\n   \"new\": 60\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-port-channel",
+   "track": "native",
+   "title": "Port-channel: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Port-channel/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Port-channel\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Port-channel/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-port-channel-subinterface",
+   "track": "native",
+   "title": "Port-channel-subinterface: set hello-interval None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Port-channel-subinterface/Port-channel/ospfv3\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Port-channel-subinterface/Port-channel\": {\n     \"name\": \"1.1\"\n    }\n   },\n   \"path\": \"/native/interface/Port-channel-subinterface/Port-channel/ospfv3/hello-interval\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-serial",
+   "track": "native",
+   "title": "Serial: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Serial/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Serial\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/Serial/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-tengigabitethernet",
+   "track": "native",
+   "title": "TenGigabitEthernet: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/TenGigabitEthernet/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/TenGigabitEthernet\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/TenGigabitEthernet/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-tunnel",
+   "track": "native",
+   "title": "Tunnel: set priority None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Tunnel/ospfv3\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Tunnel\": {\n     \"name\": 3\n    }\n   },\n   \"path\": \"/native/interface/Tunnel/ospfv3/priority\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-twohundredgige",
+   "track": "native",
+   "title": "TwoHundredGigE: set rate None -> fast",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/TwoHundredGigE/lacp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/TwoHundredGigE\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/TwoHundredGigE/lacp/rate\",\n   \"op\": \"set\",\n   \"new\": \"fast\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-vif",
+   "track": "native",
+   "title": "Vif: set querier-timeout None -> 60",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Vif/ip/igmp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Vif\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Vif/ip/igmp/querier-timeout\",\n   \"op\": \"set\",\n   \"new\": 60\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-virtual-template",
+   "track": "native",
+   "title": "Virtual-Template: set rate None -> fast",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Virtual-Template/lacp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Virtual-Template\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Virtual-Template/lacp/rate\",\n   \"op\": \"set\",\n   \"new\": \"fast\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-virtualportgroup",
+   "track": "native",
+   "title": "VirtualPortGroup: set timer None -> 45",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/VirtualPortGroup/pagp\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/VirtualPortGroup\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/VirtualPortGroup/pagp/timer\",\n   \"op\": \"set\",\n   \"new\": 45\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-vlan",
+   "track": "native",
+   "title": "Vlan: set vcid None -> 1",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/Vlan/xconnect\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/Vlan\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/Vlan/xconnect/vcid\",\n   \"op\": \"set\",\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-ucse",
+   "track": "native",
+   "title": "ucse: set duplex auto -> full",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/ucse/port-settings\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/ucse\": {\n     \"name\": \"1/0/1\"\n    }\n   },\n   \"path\": \"/native/interface/ucse/port-settings/duplex\",\n   \"op\": \"set\",\n   \"old\": \"auto\",\n   \"new\": \"full\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "native-vmi",
+   "track": "native",
+   "title": "vmi: set priority None -> 0",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"list\": \"/native/interface/vmi/ospfv3\",\n    \"key\": {}\n   },\n   \"keys\": {\n    \"/native/interface/vmi\": {\n     \"name\": 1\n    }\n   },\n   \"path\": \"/native/interface/vmi/ospfv3/priority\",\n   \"op\": \"set\",\n   \"new\": 0\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "operator-ucse-duplex",
+   "track": "operator",
+   "title": "operator phrasing of native-ucse",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/ucse"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/ucse/port-settings/duplex\",\n    \"op\": \"set\",\n    \"old\": \"auto\"\n   },\n   \"path\": \"/native/interface/ucse/port-settings/duplex\",\n   \"op\": \"set\",\n   \"new\": \"full\"\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "operator-atm-route-bridged",
+   "track": "operator",
+   "title": "operator phrasing of native-atm-subinterface",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: unsupported op None (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/ATM-subinterface/ATM/route-bridged\",\n    \"op\": \"set\",\n    \"old\": \"ip\",\n    \"new\": \"ipv6\"\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "operator-pcs-ospfv3-hello",
+   "track": "operator",
+   "title": "operator phrasing of native-port-channel-subinterface",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: 'path'"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Port-channel-subinterface/Port-channel/ospfv3/hello-interval\",\n    \"op\": \"set\"\n   },\n   \"op\": \"set\",\n   \"old\": null,\n   \"new\": 1\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  }
+ ],
+ "batfish": {
+  "_rung": "no scenarios carry CLI snapshots"
+ }
+}
