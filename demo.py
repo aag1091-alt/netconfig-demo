@@ -53,7 +53,9 @@ FREE_MODEL_ID = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 
 # Published checkpoints (sampler weights paths; the adapters are the
 # subfolders of huggingface.co/aag1091/netconfig-yang-inkling-2-mini).
+# "base" is the plain, untuned base model — the open-model baseline.
 ARMS = {
+    "base": None,
     "v71": "tinker://34e5bd11-7df6-52a1-a535-945764fc2a12"
            ":train:0/sampler_weights/final",
     "v98": "tinker://29f59deb-6e95-588d-8a6a-e3de7c0d8b58"
@@ -290,8 +292,12 @@ async def sample_all(arm: str, scenarios: list[dict]) -> dict[str, str]:
     renderer = renderers.get_renderer(renderer_name, tokenizer)
     stop = renderer.get_stop_sequences()
     service = tinker.ServiceClient()
-    client = await service.create_sampling_client(
-        model_path=ARMS[arm]).result_async()
+    if ARMS[arm] is None:
+        client = await service.create_sampling_client(
+            base_model=FREE_MODEL_ID).result_async()
+    else:
+        client = await service.create_sampling_client(
+            model_path=ARMS[arm]).result_async()
     params = tinker.SamplingParams(max_tokens=768, temperature=0.0,
                                    stop=stop, seed=1234)
     gens = {}

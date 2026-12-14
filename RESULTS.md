@@ -85,6 +85,33 @@ Consistent with the benchmark arc — more natural-mixture scale,
 looser envelope discipline — reproduced live on the latest
 checkpoint.
 
+## Run 3 — 2026-12-14, plain base model vs the fine-tuned model
+
+The efficacy comparison: the **untuned Inkling 2 Mini base** (same
+weights lineage, zero task training, same free tier, same prompts,
+same greedy protocol) against the fine-tuned checkpoints. Full
+generations: `results-base.json`.
+
+| | base (plain) | v71 (ours) | v270 (ours, latest) |
+|---|---|---|---|
+| native format | 0/27 | 27/27 | 27/27 |
+| native applies + intent + preservation | 0/27 | 27/27 | 27/27 |
+| native yangson valid | 0/27 | 27/27 | 27/27 |
+| operator content | 0/3 | 2/3 | 1/3 |
+
+The base model produced **no parseable output at all**: it leaks its
+thinking scaffold into the completion and reasons in prose about
+what the edit should look like instead of emitting it. Its reasoning
+often identifies the right target and value — the knowledge is
+partially there — but nothing it returns can be parsed, applied, or
+validated. The fine-tune is what turns that into a machine-usable
+config edit: 27/27 native edits that apply cleanly and validate
+against the YANG schema.
+
+A ChatGPT arm (same prompts, consumer ChatGPT) is set up as a
+6-scenario subset; it is pending a signed-in ChatGPT session in a
+browser this harness can drive.
+
 ### Fixes made during this run
 
 - yangson bundle path corrected (the xe-2621 bundle sits beside the
