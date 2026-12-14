@@ -50,6 +50,41 @@ a known gap upstream), and the Batfish container itself has been
 stopped since 2026-12-09 — the rung reports "not run" rather than a
 result. Fix on the author's Mac: `docker start batfish`.
 
+## Run 2 — 2026-12-14, checkpoint v270 (the latest), $0
+
+Same protocol and scenarios as Run 1. Full generations:
+`results-v270.json`.
+
+### Native track — 27/27 on every grade (identical to v71)
+
+In-distribution, the demo cannot tell the checkpoints apart: both
+saturate the native scenarios, yangson valid 27/27.
+
+### Operator track — worse than v71
+
+| grade | v71 | v270 |
+|---|---|---|
+| format | 3/3 | 3/3 |
+| content | 2/3 | 1/3 |
+| applies | 0/3 | 0/3 |
+
+- *ucse duplex*: path/op/old/new all correct, but `target` is a
+  hallucinated `{"type": "string pattern", "pattern": "1/0/1"}` and
+  the `keys` map is missing — the list entry cannot be selected.
+- *ATM route-bridged*: the path drops the `ATM` list segment
+  (`/ATM-subinterface/atm/route-bridged`); no keys map.
+- *Port-channel-sub OSPFv3 hello-interval*: the path skips the
+  `Port-channel` list segment, the keys map is keyed one level too
+  high, and `target` invents a type (`"ospfv3-interface"`).
+
+v270's operator failures are more inventive than v71's: where v71
+folded correct fields into the wrong envelope slots, v270 also
+confabulates schema-flavored filler (`string pattern`,
+`ospfv3-interface`) that appears nowhere in the trained format.
+Consistent with the benchmark arc — more natural-mixture scale,
+looser envelope discipline — reproduced live on the latest
+checkpoint.
+
 ### Fixes made during this run
 
 - yangson bundle path corrected (the xe-2621 bundle sits beside the
