@@ -1,0 +1,25 @@
+{
+ "set": "dev",
+ "for": "#458 plain-English IOS XE operator eval, v71 three-arm comparison",
+ "authored": "2026-12-16",
+ "count": 6,
+ "ids": [
+  "dev-op-01",
+  "dev-op-02",
+  "dev-op-03",
+  "dev-op-04",
+  "dev-op-05",
+  "dev-op-06"
+ ],
+ "sha256_per_case": {
+  "dev-op-01": "ea34be07888eda97f8edb8f07f1972a885e469cdb0716b41c367737bff6dcb9f",
+  "dev-op-02": "6661db0ba4b231a2df373c283fe526c8d43e6bd17f587e3274c96595df9780bd",
+  "dev-op-03": "e4d32421bf544307079f274037aa182c8d64f3f68e4ed6ed3634d840625c5588",
+  "dev-op-04": "ea337eb1c9e23fe552e670a1bc0966cf2e0d6c394fdd282336a3346eec782ad4",
+  "dev-op-05": "96373745f623ea7bca0a5016e671e66cd7f61887c9be4bd981c3a6df28181a95",
+  "dev-op-06": "2d152870dfadb3003e43726dc31bcadd97a0831b755dfe3df3c420bf7094087d"
+ },
+ "file_sha256": "83c5191d4c3fd82b4e0486d064acaa5f572cadf6c2125f63f9e50d656c603e0e",
+ "blind_manifest_file_sha256": "0877877daad3f0d1622190d2e75f49c3fbbc90393f41e46636c83bcd23b16be4",
+ "notes": "Fresh independently authored cases; each state carries a second list entry as a preservation check, a composite not present in any training record. The original Dec 14 operator probes in scenarios_extra.jsonl remain labelled training-derived rephrasings and are NOT part of this set. Dev cases are for tuning/comparison; blind set was frozen and committed (39ef240) before these were authored."
+}
