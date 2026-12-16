@@ -50,6 +50,18 @@ requested change):
   sets is an extra `l2vpn` path segment on an xconnect case — see
   RESULTS.md Run 4.
 
+**Constrained retry (experimental, separately scored).**
+`demo.py --constrained-retry` adds one follow-up attempt for
+that diagnosed failure: when a reply parses but inserts a path
+segment that occurs nowhere in the supplied state (the
+module-prefix misread), the model is re-sampled once with only
+that diagnostic as feedback — no gold path or value. It is off
+by default, the unconstrained path above remains the demo
+default, and both passes are recorded in the results file. On
+the v1 dev cases it takes variant b from 5/6 to 6/6 applies
+(RESULTS.md Run 5); a fresh eval set (`operator_cases_v2/`) is
+frozen, unrun, for an untargeted measurement.
+
 ## Run it
 
 ```bash

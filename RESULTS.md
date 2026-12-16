@@ -206,3 +206,52 @@ constrained retry would feed back only that diagnostic and
 re-sample. No retry has been run yet, and none will be scored
 until a fresh evaluation set is frozen; the blind scores above
 are final as reported and will not be retested.
+(Update 2026-12-16: the precondition was met and the retry was
+run on dev only — see Run 5. The blind scores above still stand
+as reported and were not retested.)
+
+## Run 5 — 2026-12-16, #476 constrained retry on dev, checkpoint v71, $0
+
+Same pinned protocol (free tier, greedy, seed 1234), dev cases
+only. The Run 4 precondition was met first: a fresh evaluation
+set (`operator_cases_v2/`, 6 cases — interfaces and operations
+disjoint from the v1 dev and blind sets, no xconnect cases) was
+frozen and committed (`3195582`, manifest hashes recorded)
+**before** the retry was implemented or run. That set remains
+sealed and unrun: nothing in this run sampled, graded, or
+regraded it, and the v1 blind set was likewise untouched.
+
+**Mode:** `--constrained-retry` — explicit, separately scored,
+off by default; the unconstrained path remains the demo default.
+When a first-pass reply parses but `path_diagnostic` flags a
+path segment that occurs nowhere in the supplied state (the
+module-prefix misread), the model gets exactly one follow-up
+turn carrying only that diagnostic — derived from the supplied
+state, no gold path, value, or answer. Both passes are recorded
+per case in `results-v71-opdev-b-constrained.json`; the headline
+grades are the final pass's.
+
+### Dev, 6 cases, variant b (`results-v71-opdev-b-constrained.json`)
+
+| grade | b (Run 4a) | b + constrained retry |
+|---|---|---|
+| format | 6/6 | 6/6 |
+| content | 5/6 | 6/6 |
+| applies | 5/6 | 6/6 |
+| intent | 5/6 | 6/6 |
+| preservation | 5/6 | 6/6 |
+| yangson valid | 5/5 applied | 6/6 applied |
+
+The retry triggered on exactly one case — dev-op-01 — whose
+first pass reproduced the known failure verbatim
+(`.../GigabitEthernet/l2vpn/xconnect/vcid`; applies ✗, content
+✗). The corrected reply dropped the spurious segment
+(`.../GigabitEthernet/xconnect/vcid`) and now applies,
+preserves everything else, and validates. The other five cases
+did not trigger the retry and their results are unchanged.
+
+**Honest scope:** n = 6 dev cases, and the retry was designed
+against this exact failure signature — 6/6 on dev shows the
+mechanism works on the failure it targets, nothing more. An
+untargeted claim would have to come from the frozen v2 set when
+it is formally opened; it has not been run.

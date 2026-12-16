@@ -1,0 +1,145 @@
+{
+ "arm": "v71",
+ "prompt_variant": "b",
+ "mode": "constrained-retry",
+ "results": [
+  {
+   "id": "dev-op-01",
+   "track": "operator-dev",
+   "title": "GigabitEthernet xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/GigabitEthernet/xconnect/vcid\", \"keys\": {\"/native/interface/GigabitEthernet\": {\"name\": \"1/0/7\"}}, \"new\": 47}]}",
+   "retry": {
+    "triggered": true,
+    "diagnostic": "path segment 'l2vpn' is not a node in the supplied state (module prefixes such as 'l2vpn' in 'Cisco-IOS-XE-l2vpn:xconnect' are not path segments)",
+    "first_generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/GigabitEthernet/l2vpn/xconnect/vcid\", \"keys\": {\"/native/interface/GigabitEthernet\": {\"name\": \"1/0/7\"}}, \"new\": 47}]}",
+    "first_grades": {
+     "format": true,
+     "applies": false,
+     "intent": false,
+     "preservation": false,
+     "content": false,
+     "detail": "apply failed: missing segment l2vpn under /native/interface/GigabitEthernet",
+     "path_diagnostic": "path segment 'l2vpn' is not a node in the supplied state (module prefixes such as 'l2vpn' in 'Cisco-IOS-XE-l2vpn:xconnect' are not path segments)"
+    }
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-02",
+   "track": "operator-dev",
+   "title": "Tunnel OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Tunnel/ospfv3/priority\", \"keys\": {\"/native/interface/Tunnel\": {\"name\": 7}}, \"new\": 10}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-03",
+   "track": "operator-dev",
+   "title": "Loopback OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Loopback/ospfv3/priority\", \"keys\": {\"/native/interface/Loopback\": {\"name\": 12}}, \"new\": 20}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-04",
+   "track": "operator-dev",
+   "title": "ucse duplex change",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/ucse/port-settings/duplex\", \"keys\": {\"/native/interface/ucse\": {\"name\": \"1/0/3\"}}, \"old\": \"auto\", \"new\": \"full\"}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-05",
+   "track": "operator-dev",
+   "title": "Multilink IGMP querier-timeout",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Multilink/ip/igmp/querier-timeout\", \"keys\": {\"/native/interface/Multilink\": {\"name\": 4}}, \"new\": 120}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-06",
+   "track": "operator-dev",
+   "title": "Port-channel xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Port-channel/xconnect/vcid\", \"keys\": {\"/native/interface/Port-channel\": {\"name\": 21}}, \"new\": 31}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ },
+ "constrained_retry": {
+  "trigger": "path_diagnostic flags a path segment that occurs nowhere in the supplied state (the module-prefix misread)",
+  "feedback": "only that diagnostic; no gold path, value, or answer",
+  "attempts": "one first pass + at most one retry; the headline grades are the final pass's, the first pass is recorded per result under 'retry'"
+ }
+}
