@@ -1,0 +1,69 @@
+{
+ "arm": "v71",
+ "prompt_variant": "a",
+ "results": [
+  {
+   "id": "blind-op-01",
+   "track": "operator-blind",
+   "title": "TenGigabitEthernet xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: missing segment TenGigabitEthernet[name='1 under /native/interface"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/TenGigabitEthernet[name='1/0/9']/xconnect\",\n    \"op\": \"set\",\n    \"new\": {\n     \"vcid\": 58\n    }\n   },\n   \"path\": \"/native/interface/TenGigabitEthernet[name='1/0/9']/xconnect\",\n   \"op\": \"set\",\n   \"new\": {\n    \"vcid\": 58\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "blind-op-02",
+   "track": "operator-blind",
+   "title": "Serial xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/Serial"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Serial/xconnect/vcid\",\n    \"op\": \"set\"\n   },\n   \"op\": \"set\",\n   \"old\": null,\n   \"new\": 23,\n   \"path\": \"/native/interface/Serial/xconnect/vcid\",\n   \"target2\": {\n    \"path\": \"/native/interface/Serial\",\n    \"op\": \"must\"\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "blind-op-03",
+   "track": "operator-blind",
+   "title": "Vlan xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: unsupported op None (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Vlan/xconnect/vcid\",\n    \"op\": \"set\",\n    \"old\": null,\n    \"new\": 19\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "blind-op-04",
+   "track": "operator-blind",
+   "title": "Dialer OSPFv3 priority (blind)",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: unsupported op 'must-have-child' (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Dialer/ospfv3/priority\",\n    \"op\": \"set\",\n    \"old\": null,\n    \"new\": 15\n   },\n   \"path\": \"/native/interface/Dialer\",\n   \"op\": \"must-have-child\",\n   \"must\": {\n    \"and\": [\n     {\n      \"eq\": {\n       \"/native/interface/Dialer/name\": 9\n      }\n     },\n     {\n      \"eq\": {\n       \"/native/interface/Dialer/ospfv3/priority\": 15\n      }\n     }\n    ]\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}

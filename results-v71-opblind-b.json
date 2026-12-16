@@ -1,0 +1,69 @@
+{
+ "arm": "v71",
+ "prompt_variant": "b",
+ "results": [
+  {
+   "id": "blind-op-01",
+   "track": "operator-blind",
+   "title": "TenGigabitEthernet xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: missing segment l2vpn under /native/interface/TenGigabitEthernet"
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/TenGigabitEthernet/l2vpn/xconnect/vcid\", \"keys\": {\"/native/interface/TenGigabitEthernet\": {\"name\": \"1/0/9\"}}, \"new\": 58}]}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "blind-op-02",
+   "track": "operator-blind",
+   "title": "Serial xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Serial/xconnect/vcid\", \"keys\": {\"/native/interface/Serial\": {\"name\": \"1/0/5\"}}, \"new\": 23}]}",
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-03",
+   "track": "operator-blind",
+   "title": "Vlan xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Vlan/xconnect/vcid\", \"keys\": {\"/native/interface/Vlan\": {\"name\": 340}}, \"new\": 19}]}",
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-04",
+   "track": "operator-blind",
+   "title": "Dialer OSPFv3 priority (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Dialer/ospfv3/priority\", \"keys\": {\"/native/interface/Dialer\": {\"name\": 9}}, \"new\": 15}]}",
+   "yangson": "valid"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}
