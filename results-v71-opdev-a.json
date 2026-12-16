@@ -1,0 +1,99 @@
+{
+ "arm": "v71",
+ "prompt_variant": "a",
+ "results": [
+  {
+   "id": "dev-op-01",
+   "track": "operator-dev",
+   "title": "GigabitEthernet xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: unsupported op None (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/GigabitEthernet/l2vpn/xconnect\",\n    \"op\": \"set\",\n    \"old\": {},\n    \"new\": {\n     \"vcid\": 47\n    }\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-02",
+   "track": "operator-dev",
+   "title": "Tunnel OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/Tunnel"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Tunnel/ospfv3/priority\",\n    \"op\": \"set\"\n   },\n   \"op\": \"set\",\n   \"old\": null,\n   \"new\": 10,\n   \"path\": \"/native/interface/Tunnel/ospfv3/priority\"\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-03",
+   "track": "operator-dev",
+   "title": "Loopback OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: unsupported op None (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Loopback/ospfv3/priority\",\n    \"op\": \"set\"\n   },\n   \"keys\": {\n    \"/native/interface/Loopback\": {\n     \"name\": 12\n    }\n   },\n   \"new\": 20\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-04",
+   "track": "operator-dev",
+   "title": "ucse duplex change",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: unsupported op 'modify' (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/ucse/port-settings/duplex\",\n    \"op\": \"set\",\n    \"old\": \"auto\",\n    \"new\": \"full\"\n   },\n   \"path\": \"/native/interface/ucse\",\n   \"op\": \"modify\",\n   \"old\": {\n    \"name\": \"1/0/3\",\n    \"Cisco-IOS-XE-ethernet:port-settings\": {\n     \"duplex\": \"auto\"\n    }\n   },\n   \"new\": {\n    \"name\": \"1/0/3\",\n    \"Cisco-IOS-XE-ethernet:port-settings\": {\n     \"duplex\": \"full\"\n    }\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-05",
+   "track": "operator-dev",
+   "title": "Multilink IGMP querier-timeout",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: unsupported op None (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Multilink/ip/igmp\",\n    \"op\": \"set\"\n   },\n   \"keys\": {\n    \"/native/interface/Multilink\": {\n     \"name\": 4\n    }\n   },\n   \"new\": {\n    \"querier\": {\n     \"timeout\": 120\n    }\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-06",
+   "track": "operator-dev",
+   "title": "Port-channel xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: unsupported op 'modify' (v1: set only)"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": {\n    \"path\": \"/native/interface/Port-channel/xconnect/vcid\",\n    \"op\": \"set\",\n    \"old\": null,\n    \"new\": 31\n   },\n   \"path\": \"/native/interface/Port-channel\",\n   \"op\": \"modify\",\n   \"old\": {\n    \"name\": 21,\n    \"xconnect\": {}\n   },\n   \"new\": {\n    \"name\": 21,\n    \"xconnect\": {\n     \"vcid\": 31\n    }\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "arm": "v71",
+ "prompt_variant": "b",
+ "results": [
+  {
+   "id": "dev-op-01",
+   "track": "operator-dev",
+   "title": "GigabitEthernet xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: missing segment l2vpn under /native/interface/GigabitEthernet"
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/GigabitEthernet/l2vpn/xconnect/vcid\", \"keys\": {\"/native/interface/GigabitEthernet\": {\"name\": \"1/0/7\"}}, \"new\": 47}]}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-02",
+   "track": "operator-dev",
+   "title": "Tunnel OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Tunnel/ospfv3/priority\", \"keys\": {\"/native/interface/Tunnel\": {\"name\": 7}}, \"new\": 10}]}",
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-03",
+   "track": "operator-dev",
+   "title": "Loopback OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Loopback/ospfv3/priority\", \"keys\": {\"/native/interface/Loopback\": {\"name\": 12}}, \"new\": 20}]}",
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-04",
+   "track": "operator-dev",
+   "title": "ucse duplex change",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/ucse/port-settings/duplex\", \"keys\": {\"/native/interface/ucse\": {\"name\": \"1/0/3\"}}, \"old\": \"auto\", \"new\": \"full\"}]}",
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-05",
+   "track": "operator-dev",
+   "title": "Multilink IGMP querier-timeout",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Multilink/ip/igmp/querier-timeout\", \"keys\": {\"/native/interface/Multilink\": {\"name\": 4}}, \"new\": 120}]}",
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-06",
+   "track": "operator-dev",
+   "title": "Port-channel xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Port-channel/xconnect/vcid\", \"keys\": {\"/native/interface/Port-channel\": {\"name\": 21}}, \"new\": 31}]}",
+   "yangson": "valid"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}

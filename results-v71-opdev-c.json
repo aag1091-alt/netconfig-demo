@@ -1,0 +1,99 @@
+{
+ "arm": "v71",
+ "prompt_variant": "c",
+ "results": [
+  {
+   "id": "dev-op-01",
+   "track": "operator-dev",
+   "title": "GigabitEthernet xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": false,
+    "detail": "apply failed: no keys given for list at /native/interface/GigabitEthernet"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"path\": \"/native/interface/GigabitEthernet/xconnect\",\n   \"op\": \"set\",\n   \"new\": {\n    \"vcid\": 47\n   },\n   \"old\": {}\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-02",
+   "track": "operator-dev",
+   "title": "Tunnel OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/Tunnel"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"path\": \"/native/interface/Tunnel/ospfv3/priority\",\n   \"op\": \"set\",\n   \"target\": {\n    \"name\": 7\n   },\n   \"old\": null,\n   \"new\": 10\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-03",
+   "track": "operator-dev",
+   "title": "Loopback OSPFv3 priority",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/Loopback"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"path\": \"/native/interface/Loopback/ospfv3/priority\",\n   \"op\": \"set\",\n   \"target\": {\n    \"name\": 12\n   },\n   \"old\": null,\n   \"new\": 20\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-04",
+   "track": "operator-dev",
+   "title": "ucse duplex change",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"target\": \"/native/interface/ucse/port-settings/duplex\",\n   \"keys\": {\n    \"/native/interface/ucse\": {\n     \"name\": \"1/0/3\"\n    }\n   },\n   \"path\": \"/native/interface/ucse/port-settings/duplex\",\n   \"op\": \"set\",\n   \"old\": \"auto\",\n   \"new\": \"full\"\n  }\n ]\n}",
+   "yangson": "valid"
+  },
+  {
+   "id": "dev-op-05",
+   "track": "operator-dev",
+   "title": "Multilink IGMP querier-timeout",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/Multilink"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"path\": \"/native/interface/Multilink/ip/igmp/querier-timeout\",\n   \"op\": \"set\",\n   \"new\": 120,\n   \"old\": null,\n   \"target\": {\n    \"ref\": \"/native/interface/Multilink\",\n    \"keys\": {\n     \"name\": 4\n    }\n   }\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  },
+  {
+   "id": "dev-op-06",
+   "track": "operator-dev",
+   "title": "Port-channel xconnect vcid",
+   "grades": {
+    "format": true,
+    "applies": false,
+    "intent": false,
+    "preservation": false,
+    "content": true,
+    "detail": "apply failed: no keys given for list at /native/interface/Port-channel"
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"path\": \"/native/interface/Port-channel/xconnect/vcid\",\n   \"op\": \"set\",\n   \"target\": {\n    \"name\": 21\n   },\n   \"old\": null,\n   \"new\": 31\n  }\n ]\n}",
+   "yangson": "not run (no applied state)"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}
