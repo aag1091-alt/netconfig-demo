@@ -307,6 +307,41 @@ def path_diagnostic(state: dict, edits: list) -> str:
     return ""
 
 
+# --------------------------------------- constrained retry (#476)
+# A separately-scored mode (--constrained-retry), never the default:
+# when a first-pass reply parses but path_diagnostic flags the
+# module-prefix misread, the model gets exactly one second attempt
+# as a follow-up turn carrying ONLY that diagnostic (derived from
+# the supplied state — no gold path, value, or answer). The first
+# pass is doomed whenever the diagnostic fires: a segment that
+# occurs nowhere in the state cannot be descended into, so its
+# applies grade is False by construction. Both passes are recorded
+# in the results file; the headline grades are the final pass's.
+CONSTRAINED_RETRY_NOTE = (
+    "Your previous reply could not be applied to the state: "
+    "{diagnostic}. A path is built only from node names in the "
+    "state; the module prefix of a state key (the part before ':' "
+    "in a key such as 'Cisco-IOS-XE-l2vpn:xconnect') is not a path "
+    "segment. Reply with ONLY the corrected typed edit JSON "
+    "({{\"edits\": [...]}}) that makes exactly the requested change "
+    "and preserves everything else."
+)
+
+
+def flagged_diagnostic(scn: dict, generated: str) -> str:
+    """path_diagnostic for a raw generation; "" when the reply does
+    not parse or no path is flagged (format failures are not the
+    constraint's target and never trigger a retry)."""
+    try:
+        doc = json.loads(generated[generated.index("{"):
+                                   generated.rindex("}") + 1])
+        edits = doc["edits"]
+        assert isinstance(edits, list) and edits
+    except Exception:
+        return ""
+    return path_diagnostic(scn["state"], edits)
+
+
 # -------------------------------------------------------------- grades
 
 def grade(scn: dict, generated: str) -> dict:
@@ -442,8 +477,41 @@ def yangson_verdicts(states: dict[str, dict]) -> dict[str, str]:
 
 # ------------------------------------------------------------- sampling
 
+async def _sample_once(client, renderer, tokenizer, params,
+                       msgs: list[dict]) -> str:
+    """One greedy sample of a conversation, with backoff retries on
+    transient errors and a hard abort on any payment/billing error
+    (free tier only — there is no paid fallback)."""
+    prompt_input = renderer.build_generation_prompt(msgs)
+    delay = 5.0
+    for attempt in range(7):
+        try:
+            resp = await client.sample(
+                prompt=prompt_input, num_samples=1,
+                sampling_params=params)
+            tokens = list(resp.sequences[0].tokens)
+            try:
+                parsed = renderer.parse_response(tokens)
+                msg = parsed[0] if isinstance(parsed, tuple) else parsed
+                from tinker_cookbook.renderers import get_text_content
+                text = get_text_content(msg)
+            except Exception:
+                text = tokenizer.decode(tokens, skip_special_tokens=True)
+            return text.strip()
+        except Exception as e:
+            if "payment" in str(e).lower() or "billing" in str(e).lower():
+                raise SystemExit(f"PAYMENT-WALLED, aborting: {e!r}")
+            if attempt == 6:
+                raise
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 120.0)
+    raise AssertionError("unreachable")
+
+
 async def sample_all(arm: str, scenarios: list[dict],
-                     prompt_variant: str = "a") -> dict[str, str]:
+                     prompt_variant: str = "a",
+                     constrained_retry: bool = False
+                     ) -> tuple[dict[str, str], dict[str, dict]]:
     import tinker
     from tinker_cookbook import model_info, renderers
     from tinker_cookbook.tokenizer_utils import get_tokenizer
@@ -466,36 +534,34 @@ async def sample_all(arm: str, scenarios: list[dict],
     params = tinker.SamplingParams(
         max_tokens=4096 if ARMS[arm] is None else 768,
         temperature=0.0, stop=stop, seed=1234)
-    gens = {}
+    gens, retry_meta = {}, {}
     for scn in scenarios:
-        msgs = [{"role": "user",
-                 "content": build_prompt_variant(scn, prompt_variant)}]
-        prompt_input = renderer.build_generation_prompt(msgs)
-        delay = 5.0
-        for attempt in range(7):
-            try:
-                resp = await client.sample(
-                    prompt=prompt_input, num_samples=1,
-                    sampling_params=params)
-                tokens = list(resp.sequences[0].tokens)
-                try:
-                    parsed = renderer.parse_response(tokens)
-                    msg = parsed[0] if isinstance(parsed, tuple) else parsed
-                    from tinker_cookbook.renderers import get_text_content
-                    text = get_text_content(msg)
-                except Exception:
-                    text = tokenizer.decode(tokens, skip_special_tokens=True)
-                gens[scn["id"]] = text.strip()
-                break
-            except Exception as e:
-                if "payment" in str(e).lower() or "billing" in str(e).lower():
-                    raise SystemExit(f"PAYMENT-WALLED, aborting: {e!r}")
-                if attempt == 6:
-                    raise
-                await asyncio.sleep(delay)
-                delay = min(delay * 2, 120.0)
+        prompt_text = build_prompt_variant(scn, prompt_variant)
+        msgs = [{"role": "user", "content": prompt_text}]
+        text = await _sample_once(client, renderer, tokenizer,
+                                  params, msgs)
+        meta = {"triggered": False, "diagnostic": "",
+                "first_generated": None}
+        if constrained_retry:
+            diag = flagged_diagnostic(scn, text)
+            if diag:
+                follow = [
+                    {"role": "user", "content": prompt_text},
+                    {"role": "assistant", "content": text},
+                    {"role": "user",
+                     "content": CONSTRAINED_RETRY_NOTE.format(
+                         diagnostic=diag)},
+                ]
+                meta = {"triggered": True, "diagnostic": diag,
+                        "first_generated": text}
+                text = await _sample_once(client, renderer, tokenizer,
+                                          params, follow)
+                print(f"  constrained retry on {scn['id']}: {diag}",
+                      flush=True)
+        gens[scn["id"]] = text
+        retry_meta[scn["id"]] = meta
         print(f"  sampled {scn['id']}", flush=True)
-    return gens
+    return gens, retry_meta
 
 
 # -------------------------------------------------------------- batfish
@@ -543,6 +609,14 @@ def main() -> int:
                     help="print each constructed prompt and grade "
                          "the gold edit locally; no sampling, no "
                          "credentials, $0")
+    ap.add_argument("--constrained-retry", action="store_true",
+                    help="separately-scored mode (#476): when a "
+                         "first-pass reply parses but its path is "
+                         "flagged by path_diagnostic (the "
+                         "module-prefix misread), re-sample once "
+                         "with only that diagnostic as feedback. "
+                         "Off by default; both passes are recorded "
+                         "in the results file")
     args = ap.parse_args()
 
     scenarios = [json.loads(l) for l in
@@ -567,18 +641,23 @@ def main() -> int:
               f"variant={args.prompt_variant}, no sampling")
         return 0
     prior = None
+    retry_meta: dict[str, dict] = {}
     if args.regrade:
         prior = json.loads(Path(args.regrade).read_text())
         args.arm = prior["arm"]
         gens = {r["id"]: r["generated"] for r in prior["results"]}
+        retry_meta = {r["id"]: r["retry"] for r in prior["results"]
+                      if "retry" in r}
         print(f"regrading {args.regrade} (arm={args.arm}, no sampling)")
     else:
         print(f"credential route: {setup_credentials()}")
         print(f"arm={args.arm} scenarios={len(scenarios)} "
               f"prompt_variant={args.prompt_variant} "
+              f"constrained_retry={args.constrained_retry} "
               f"(free tier only, $0)")
-        gens = asyncio.run(sample_all(args.arm, scenarios,
-                                      args.prompt_variant))
+        gens, retry_meta = asyncio.run(sample_all(
+            args.arm, scenarios, args.prompt_variant,
+            args.constrained_retry))
 
     # Base arm fairness: grade the final answer channel, not the
     # raw completion (the raw text is still what gets saved).
@@ -596,9 +675,20 @@ def main() -> int:
             for e in doc["edits"]:
                 apply_edit(after, e)
             post_states[scn["id"]] = after
-        results.append({"id": scn["id"], "track": scn["track"],
-                        "title": scn["title"], "grades": g,
-                        "generated": gens[scn["id"]]})
+        entry = {"id": scn["id"], "track": scn["track"],
+                 "title": scn["title"], "grades": g,
+                 "generated": gens[scn["id"]]}
+        meta = retry_meta.get(scn["id"])
+        if meta is not None:
+            rec = {"triggered": meta["triggered"],
+                   "diagnostic": meta["diagnostic"]}
+            if meta["triggered"]:
+                first = meta["first_generated"]
+                rec["first_generated"] = first
+                rec["first_grades"] = grade(
+                    scn, extract_final_channel(first) if fair else first)
+            entry["retry"] = rec
+        results.append(entry)
     verdicts = yangson_verdicts(post_states)
     for r in results:
         r["yangson"] = verdicts.get(r["id"], "not run (no applied state)")
@@ -628,7 +718,20 @@ def main() -> int:
     print(f"\nbatfish rung: {bf}")
     out = args.out or args.regrade or f"results-{args.arm}.json"
     payload = {"arm": args.arm, "prompt_variant": args.prompt_variant,
+               "mode": ("constrained-retry" if args.constrained_retry
+                        else "standard"),
                "results": results, "batfish": bf}
+    if args.constrained_retry:
+        payload["constrained_retry"] = {
+            "trigger": "path_diagnostic flags a path segment that "
+                       "occurs nowhere in the supplied state (the "
+                       "module-prefix misread)",
+            "feedback": "only that diagnostic; no gold path, value, "
+                        "or answer",
+            "attempts": "one first pass + at most one retry; the "
+                        "headline grades are the final pass's, the "
+                        "first pass is recorded per result under "
+                        "'retry'"}
     if fair:
         payload["sampling"] = {
             "max_tokens": 4096,
