@@ -1,0 +1,25 @@
+{
+ "set": "eval-v2",
+ "frozen_for": "#476 constrained-retry evaluation (fresh set, frozen before the constrained run)",
+ "authored": "2026-12-16",
+ "count": 6,
+ "ids": [
+  "v2-op-01",
+  "v2-op-02",
+  "v2-op-03",
+  "v2-op-04",
+  "v2-op-05",
+  "v2-op-06"
+ ],
+ "sha256_per_case": {
+  "v2-op-01": "1309b3c3e0904b2476bdccb818df45bf9ad54499206161dd2ae2b483c3b0d9e5",
+  "v2-op-02": "68f06a73191f5b59d9b18b3507253f5ec3cd1dc9d24de3e5055ad01d269499e6",
+  "v2-op-03": "fb25e03808a329c77872b519a7bf80fa5c9d98ab68c7ed7abae43b7792ffb5c0",
+  "v2-op-04": "888d93f2705d78e72a3a365b43c460908207280787f67cc7a0d5b30a8eddfbe5",
+  "v2-op-05": "fd9adaafe8a91c5bfa5fd771b9209b1db52b6e8487aa02443bec82e20ade33f7",
+  "v2-op-06": "8cc4f394fa5f004e2a80ef402633d06c29918c801776d6c06853f64cefe8605f"
+ },
+ "file_sha256": "7bac3eb4ecb83951c52f6f4ee10b32080b91cf06b7ff16e2e83ea9b66d314d3e",
+ "sealed_rule": "Frozen before the constrained-retry implementation and dev run; do not run, read for tuning, or paraphrase into training/dev until the set is formally opened for its own run.",
+ "notes": "Fresh independently authored cases; interfaces and operations disjoint from operator_cases_v1 dev and blind sets (no xconnect cases). Each state carries a second list entry as a preservation check, a composite not present in any training record."
+}
