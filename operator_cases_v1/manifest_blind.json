@@ -1,0 +1,20 @@
+{
+ "set": "blind",
+ "frozen_for": "#458 plain-English IOS XE operator eval",
+ "authored": "2026-12-16",
+ "count": 4,
+ "ids": [
+  "blind-op-01",
+  "blind-op-02",
+  "blind-op-03",
+  "blind-op-04"
+ ],
+ "sha256_per_case": {
+  "blind-op-01": "4ee553265b323e0145fcb81c36a91120e49d3c64f14a6f1836fcd7a44ef4b8b3",
+  "blind-op-02": "8e2f546d0f8291d7ee11c49da6bd8c48afde0965f6e1d7d0784131b370a26701",
+  "blind-op-03": "30dad8ff965eab7e74d171e2a4d3398ddff7e15843c48f0a3a73b3095bdaecc7",
+  "blind-op-04": "09b348caf868591e9cd9b48d0e35127dd82aadf038b51f71a8d9a000111871b8"
+ },
+ "file_sha256": "0877877daad3f0d1622190d2e75f49c3fbbc90393f41e46636c83bcd23b16be4",
+ "sealed_rule": "Do not run, read for tuning, or paraphrase into training/dev before the blind run; manifest frozen before dev cases were authored."
+}
