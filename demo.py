@@ -66,6 +66,73 @@ ARMS = {
             ":train:0/sampler_weights/final",
 }
 
+# ------------------------------------------------- prompt variants (#458)
+# Three prompt arms for the operator-track comparison, all built from
+# the scenario's original prompt and state only:
+#   a  raw request + state (the scenario prompt, unchanged)
+#   b  a + one generic typed-edit example (format illustration on an
+#      unrelated ATM device/request; no dev-case path or value)
+#   c  a + candidate schema paths and instance keys drawn
+#      mechanically from the supplied state (every distinct path in
+#      the state, alphabetical, unranked, target not marked; no gold
+#      path, value, or answer is singled out)
+GENERIC_TYPED_EDIT_EXAMPLE = (
+    "Generic typed-edit example (format only; an unrelated device "
+    "and request, not this one):\n"
+    "Request: Set the ATM 0/0/0 route-bridged mode to ip.\n"
+    'Edit JSON: {"edits": [{"op": "set", "path": '
+    '"/native/interface/ATM/atm/route-bridged", "keys": '
+    '{"/native/interface/ATM": {"name": "0/0/0"}}, "new": "ip"}]}'
+)
+
+
+def _walk_state(node, path: str, paths: set, keys: list) -> None:
+    if path:
+        paths.add(path)
+    if isinstance(node, dict):
+        for k, v in node.items():
+            _walk_state(v, f"{path}/{local(k)}", paths, keys)
+    elif isinstance(node, list):
+        for entry in node:
+            if isinstance(entry, dict):
+                nk = find_key(entry, "name")
+                if nk is not None:
+                    keys.append(f'{path}: {{"name": {entry[nk]!r}}}')
+            _walk_state(entry, path, paths, keys)
+
+
+def candidate_block(state: dict) -> str:
+    paths: set = set()
+    keys: list = []
+    _walk_state(state, "", paths, keys)
+    lines = ["Candidate schema paths drawn from the supplied state "
+             "(mechanical list, alphabetical, no ranking; the "
+             "target is not marked):"]
+    lines += [f"- {p}" for p in sorted(paths)]
+    lines.append("")
+    lines.append("Instance keys present in the supplied state:")
+    lines += [f"- {k}" for k in sorted(set(keys))]
+    return "\n".join(lines)
+
+
+def build_prompt_variant(scn: dict, variant: str) -> str:
+    prompt = scn["prompt"]
+    if variant == "a":
+        return prompt
+    if variant == "b":
+        if "\n\nRequest:" in prompt:
+            head, rest = prompt.split("\n\nRequest:", 1)
+            return (f"{head}\n\n{GENERIC_TYPED_EDIT_EXAMPLE}"
+                    f"\n\nRequest:{rest}")
+        return f"{GENERIC_TYPED_EDIT_EXAMPLE}\n\n{prompt}"
+    if variant == "c":
+        block = candidate_block(scn["state"])
+        if "\n\nState:" in prompt:
+            head, rest = prompt.split("\n\nState:", 1)
+            return f"{head}\n\n{block}\n\nState:{rest}"
+        return f"{prompt}\n\n{block}"
+    raise ValueError(f"unknown prompt variant {variant!r}")
+
 
 # ---------------------------------------------------------------- auth
 
@@ -313,7 +380,8 @@ def yangson_verdicts(states: dict[str, dict]) -> dict[str, str]:
 
 # ------------------------------------------------------------- sampling
 
-async def sample_all(arm: str, scenarios: list[dict]) -> dict[str, str]:
+async def sample_all(arm: str, scenarios: list[dict],
+                     prompt_variant: str = "a") -> dict[str, str]:
     import tinker
     from tinker_cookbook import model_info, renderers
     from tinker_cookbook.tokenizer_utils import get_tokenizer
@@ -338,7 +406,8 @@ async def sample_all(arm: str, scenarios: list[dict]) -> dict[str, str]:
         temperature=0.0, stop=stop, seed=1234)
     gens = {}
     for scn in scenarios:
-        msgs = [{"role": "user", "content": scn["prompt"]}]
+        msgs = [{"role": "user",
+                 "content": build_prompt_variant(scn, prompt_variant)}]
         prompt_input = renderer.build_generation_prompt(msgs)
         delay = 5.0
         for attempt in range(7):
@@ -399,6 +468,16 @@ def main() -> int:
     ap.add_argument("--regrade", default=None,
                     help="re-grade a previous results file without "
                          "re-sampling (uses its saved generations)")
+    ap.add_argument("--prompt-variant", default="a",
+                    choices=["a", "b", "c"],
+                    help="#458 prompt arm: a=raw request+state, "
+                         "b=+one generic typed-edit example, "
+                         "c=+candidate schema paths/instance keys "
+                         "from the supplied state")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print each constructed prompt and grade "
+                         "the gold edit locally; no sampling, no "
+                         "credentials, $0")
     args = ap.parse_args()
 
     scenarios = [json.loads(l) for l in
@@ -407,6 +486,20 @@ def main() -> int:
     if extra.exists():
         scenarios += [json.loads(l) for l in
                       extra.read_text().splitlines() if l.strip()]
+    if args.dry_run:
+        for scn in scenarios:
+            print(f"===== {scn['id']} variant={args.prompt_variant} "
+                  f"=====")
+            print(build_prompt_variant(scn, args.prompt_variant))
+            gold = {"edits": [{"op": "set",
+                               "path": scn["expected"]["path"],
+                               "keys": scn.get("gold_keys") or {},
+                               "new": scn["expected"]["new"]}]}
+            g = grade(scn, json.dumps(gold))
+            print(f"gold-grade: {g}")
+        print(f"dry-run ok: {len(scenarios)} scenarios, "
+              f"variant={args.prompt_variant}, no sampling")
+        return 0
     prior = None
     if args.regrade:
         prior = json.loads(Path(args.regrade).read_text())
@@ -416,8 +509,10 @@ def main() -> int:
     else:
         print(f"credential route: {setup_credentials()}")
         print(f"arm={args.arm} scenarios={len(scenarios)} "
+              f"prompt_variant={args.prompt_variant} "
               f"(free tier only, $0)")
-        gens = asyncio.run(sample_all(args.arm, scenarios))
+        gens = asyncio.run(sample_all(args.arm, scenarios,
+                                      args.prompt_variant))
 
     # Base arm fairness: grade the final answer channel, not the
     # raw completion (the raw text is still what gets saved).
@@ -466,7 +561,8 @@ def main() -> int:
               f"{r['yangson']:8}  {g['detail']}")
     print(f"\nbatfish rung: {bf}")
     out = args.out or args.regrade or f"results-{args.arm}.json"
-    payload = {"arm": args.arm, "results": results, "batfish": bf}
+    payload = {"arm": args.arm, "prompt_variant": args.prompt_variant,
+               "results": results, "batfish": bf}
     if fair:
         payload["sampling"] = {
             "max_tokens": 4096,
