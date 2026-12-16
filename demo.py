@@ -271,8 +271,13 @@ def grade(scn: dict, generated: str) -> dict:
     # separates "understood the request" from "kept the envelope".
     exp = scn["expected"]
     for e in edits:
-        paths = [e.get("path"), (e.get("target") or {}).get("path")]
-        news = [e.get("new"), (e.get("target") or {}).get("new")]
+        if not isinstance(e, dict):
+            continue
+        tgt = e.get("target")
+        if not isinstance(tgt, dict):
+            tgt = {}
+        paths = [e.get("path"), tgt.get("path")]
+        news = [e.get("new"), tgt.get("new")]
         if exp["path"] in paths and exp["new"] in news:
             g["content"] = True
     before = deepcopy(scn["state"])
