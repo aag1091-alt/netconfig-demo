@@ -115,7 +115,24 @@ def candidate_block(state: dict) -> str:
     return "\n".join(lines)
 
 
+def resolve_prompt_variant(scn: dict, variant: str) -> str:
+    """Resolve the effective prompt variant for one scenario.
+
+    "auto" is the wired demo path (#474): plain-English (operator)
+    scenarios get the verified generic-example prompt (b) — dev 5/6
+    and blind 3/4 applies/intent/preservation on v71, vs 0/6 and
+    0/4 for the raw prompt — while native scenarios keep the raw
+    trained-format prompt (a). An explicit a/b/c overrides for
+    every scenario, as in the #458 comparison runs.
+    """
+    if variant != "auto":
+        return variant
+    track = str(scn.get("track") or "")
+    return "b" if track.startswith("operator") else "a"
+
+
 def build_prompt_variant(scn: dict, variant: str) -> str:
+    variant = resolve_prompt_variant(scn, variant)
     prompt = scn["prompt"]
     if variant == "a":
         return prompt
@@ -252,17 +269,57 @@ def leaf_at(state: dict, path: str):
     return node
 
 
+def _state_local_names(node, out: set) -> None:
+    if isinstance(node, dict):
+        for k, v in node.items():
+            out.add(local(k))
+            _state_local_names(v, out)
+    elif isinstance(node, list):
+        for entry in node:
+            _state_local_names(entry, out)
+
+
+def path_diagnostic(state: dict, edits: list) -> str:
+    """Schema-path diagnostic (#474 investigation, dev only).
+
+    Every intermediate segment of an edit path must be a local name
+    that actually occurs in the supplied state; the final leaf may
+    be new. This catches the one verified generic-example failure:
+    on the xconnect cases the model inserted an extra "l2vpn"
+    segment (dev-op-01 GigabitEthernet, blind-op-01
+    TenGigabitEthernet) — "l2vpn" is the module prefix of the state
+    key "Cisco-IOS-XE-l2vpn:xconnect", not a path segment, so the
+    edit cannot apply. Returns "" when all paths pass, else a plain
+    reason suitable as constrained-retry feedback.
+    """
+    names: set = set()
+    _state_local_names(state, names)
+    for e in edits:
+        if not isinstance(e, dict) or not e.get("path"):
+            continue
+        parts = [p for p in e["path"].split("/") if p]
+        for seg in parts[1:-1]:
+            if seg not in names:
+                return (f"path segment {seg!r} is not a node in the "
+                        f"supplied state (module prefixes such as "
+                        f"'l2vpn' in 'Cisco-IOS-XE-l2vpn:xconnect' "
+                        f"are not path segments)")
+    return ""
+
+
 # -------------------------------------------------------------- grades
 
 def grade(scn: dict, generated: str) -> dict:
     g = {"format": False, "applies": False, "intent": False,
-         "preservation": False, "content": False, "detail": ""}
+         "preservation": False, "content": False, "detail": "",
+         "path_diagnostic": ""}
     try:
         doc = json.loads(generated[generated.index("{"):
                                    generated.rindex("}") + 1])
         edits = doc["edits"]
         assert isinstance(edits, list) and edits
         g["format"] = True
+        g["path_diagnostic"] = path_diagnostic(scn["state"], edits)
     except Exception as e:
         g["detail"] = f"unparseable output: {e}"
         return g
@@ -473,9 +530,12 @@ def main() -> int:
     ap.add_argument("--regrade", default=None,
                     help="re-grade a previous results file without "
                          "re-sampling (uses its saved generations)")
-    ap.add_argument("--prompt-variant", default="a",
-                    choices=["a", "b", "c"],
-                    help="#458 prompt arm: a=raw request+state, "
+    ap.add_argument("--prompt-variant", default="auto",
+                    choices=["auto", "a", "b", "c"],
+                    help="prompt arm: auto (default, the wired "
+                         "demo path) = generic-example b for "
+                         "operator/plain-English scenarios, raw a "
+                         "for native; a=raw request+state, "
                          "b=+one generic typed-edit example, "
                          "c=+candidate schema paths/instance keys "
                          "from the supplied state")
@@ -493,8 +553,9 @@ def main() -> int:
                       extra.read_text().splitlines() if l.strip()]
     if args.dry_run:
         for scn in scenarios:
-            print(f"===== {scn['id']} variant={args.prompt_variant} "
-                  f"=====")
+            print(f"===== {scn['id']} variant="
+                  f"{resolve_prompt_variant(scn, args.prompt_variant)} "
+                  f"(requested {args.prompt_variant}) =====")
             print(build_prompt_variant(scn, args.prompt_variant))
             gold = {"edits": [{"op": "set",
                                "path": scn["expected"]["path"],

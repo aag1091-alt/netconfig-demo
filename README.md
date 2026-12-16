@@ -41,7 +41,14 @@ requested change):
   on. Scenarios are built from real corpus typed-edit records
   (`build_scenarios.py`, one per interface type, provenance kept).
 - **operator** — the same kind of request in plain operator language.
-  The gap between the tracks is part of the result.
+  The gap between the tracks is part of the result. The operator
+  track runs with the verified generic typed-edit example in its
+  prompt by default (`--prompt-variant auto`, the wired demo path
+  since 2026-12-16): on v71 it scored applies/intent/preservation
+  5/6 on fresh dev cases and 3/4 on the frozen blind set, vs 0/6
+  and 0/4 for the raw prompt. Its one remaining failure in both
+  sets is an extra `l2vpn` path segment on an xconnect case — see
+  RESULTS.md Run 4.
 
 ## Run it
 

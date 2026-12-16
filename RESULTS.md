@@ -143,3 +143,66 @@ session.
   netconfig-slm checkout, not inside it); `--regrade` mode added so
   saved generations can be re-graded without re-sampling; `content`
   grade added to separate comprehension from envelope fidelity.
+
+## Run 4 — 2026-12-16, #458 operator prompt variants, checkpoint v71, $0
+
+Same pinned protocol (free tier, greedy, seed 1234). Cases:
+`operator_cases_v1/` — 6 fresh independent dev cases and a blind
+set of 4 frozen before any run (manifest hashes verified after
+every run; the blind set was run once, in Run 4b, and its scores
+stand as reported). Three prompt arms: **a** raw request+state,
+**b** a + one generic typed-edit example (format only, on an
+unrelated ATM device), **c** a + candidate schema paths/instance
+keys drawn mechanically from the state.
+
+### Run 4a — dev, 6 cases (`results-v71-opdev-{a,b,c}.json`)
+
+| grade | a raw | b generic-example | c candidate-paths |
+|---|---|---|---|
+| format | 6/6 | 6/6 | 6/6 |
+| content | 4/6 | 5/6 | 5/6 |
+| applies | 0/6 | 5/6 | 1/6 |
+| intent | 0/6 | 5/6 | 1/6 |
+| preservation | 0/6 | 5/6 | 1/6 |
+| yangson valid | 0/0 applied | 5/5 applied | 1/1 applied |
+
+The generic example fixes the typed-edit envelope; candidate
+paths alone do not (arm c still omitted list keys on 5 cases
+despite the keys being supplied).
+
+### Run 4b — blind, 4 cases, arms a/b only (`results-v71-opblind-{a,b}.json`)
+
+| grade | a raw | b generic-example |
+|---|---|---|
+| format | 4/4 | 4/4 |
+| content | 3/4 | 3/4 |
+| applies | 0/4 | 3/4 |
+| intent | 0/4 | 3/4 |
+| preservation | 0/4 | 3/4 |
+| yangson valid | 0/0 applied | 3/3 applied |
+
+### Wired demo path and the remaining limitation
+
+Variant **b is now the default for the plain-English (operator)
+demo path** (`--prompt-variant auto` in `demo.py`: operator
+scenarios get b, native scenarios keep a; an explicit a/b/c still
+overrides for comparison runs).
+
+The sole b failure in **both** sets is the same signature:
+dev-op-01 (GigabitEthernet) and blind-op-01 (TenGigabitEthernet)
+insert an extra `l2vpn` segment into the xconnect path —
+`/native/interface/<type>/l2vpn/xconnect/vcid` instead of
+`/native/interface/<type>/xconnect/vcid` — so the edit cannot
+apply. `l2vpn` is not a node in the state: it is the module
+prefix of the state key `Cisco-IOS-XE-l2vpn:xconnect`, misread
+as a path segment. (The same model omitted it correctly on the
+Port-channel, Serial and Vlan xconnect cases.)
+
+Investigation (#474, dev only): `grade()` now also reports a
+`path_diagnostic` — every intermediate path segment must be a
+local name present in the supplied state (the final leaf may be
+new), which flags exactly this failure before apply. A
+constrained retry would feed back only that diagnostic and
+re-sample. No retry has been run yet, and none will be scored
+until a fresh evaluation set is frozen; the blind scores above
+are final as reported and will not be retested.
