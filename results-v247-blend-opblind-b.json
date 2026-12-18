@@ -1,0 +1,90 @@
+{
+ "arm": "v247-blend",
+ "prompt_variant": "b",
+ "mode": "standard",
+ "results": [
+  {
+   "id": "blind-op-01",
+   "track": "operator-blind",
+   "title": "TenGigabitEthernet xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"op\": \"set\",\n   \"path\": \"/native/interface/TenGigabitEthernet/xconnect/vcid\",\n   \"keys\": {\n    \"/native/interface/TenGigabitEthernet\": {\n     \"name\": \"1/0/9\"\n    }\n   },\n   \"new\": 58\n  }\n ]\n}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-02",
+   "track": "operator-blind",
+   "title": "Serial xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"op\": \"set\",\n   \"path\": \"/native/interface/Serial/xconnect/vcid\",\n   \"keys\": {\n    \"/native/interface/Serial\": {\n     \"name\": \"1/0/5\"\n    }\n   },\n   \"new\": 23\n  }\n ]\n}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-03",
+   "track": "operator-blind",
+   "title": "Vlan xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"op\": \"set\",\n   \"path\": \"/native/interface/Vlan/xconnect/vcid\",\n   \"keys\": {\n    \"/native/interface/Vlan\": {\n     \"name\": 340\n    }\n   },\n   \"new\": 19\n  }\n ]\n}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-04",
+   "track": "operator-blind",
+   "title": "Dialer OSPFv3 priority (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\n \"edits\": [\n  {\n   \"op\": \"set\",\n   \"path\": \"/native/interface/Dialer/ospfv3/priority\",\n   \"keys\": {\n    \"/native/interface/Dialer\": {\n     \"name\": 9\n    }\n   },\n   \"new\": 15\n  }\n ]\n}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}

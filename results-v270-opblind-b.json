@@ -1,0 +1,90 @@
+{
+ "arm": "v270",
+ "prompt_variant": "b",
+ "mode": "standard",
+ "results": [
+  {
+   "id": "blind-op-01",
+   "track": "operator-blind",
+   "title": "TenGigabitEthernet xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/TenGigabitEthernet/xconnect/vcid\", \"keys\": {\"/native/interface/TenGigabitEthernet\": {\"name\": \"1/0/9\"}}, \"new\": 58}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-02",
+   "track": "operator-blind",
+   "title": "Serial xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Serial/xconnect/vcid\", \"keys\": {\"/native/interface/Serial\": {\"name\": \"1/0/5\"}}, \"new\": 23}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-03",
+   "track": "operator-blind",
+   "title": "Vlan xconnect vcid (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Vlan/xconnect/vcid\", \"keys\": {\"/native/interface/Vlan\": {\"name\": 340}}, \"new\": 19}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  },
+  {
+   "id": "blind-op-04",
+   "track": "operator-blind",
+   "title": "Dialer OSPFv3 priority (blind)",
+   "grades": {
+    "format": true,
+    "applies": true,
+    "intent": true,
+    "preservation": true,
+    "content": true,
+    "detail": "",
+    "path_diagnostic": ""
+   },
+   "generated": "{\"edits\": [{\"op\": \"set\", \"path\": \"/native/interface/Dialer/ospfv3/priority\", \"keys\": {\"/native/interface/Dialer\": {\"name\": 9}}, \"new\": 15}]}",
+   "retry": {
+    "triggered": false,
+    "diagnostic": ""
+   },
+   "yangson": "valid"
+  }
+ ],
+ "batfish": {
+  "_rung": "skipped"
+ }
+}

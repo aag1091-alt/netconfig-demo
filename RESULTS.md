@@ -255,3 +255,65 @@ against this exact failure signature — 6/6 on dev shows the
 mechanism works on the failure it targets, nothing more. An
 untargeted claim would have to come from the frozen v2 set when
 it is formally opened; it has not been run.
+
+## Run 6 — 2026-12-18, #513 plain-English cross-checkpoint comparison, variant b, $0
+
+Same pinned protocol (free tier, greedy, seed 1234). Cases:
+`operator_cases_v1/` only — the same 6 dev and 4 blind cases as
+Run 4, manifest hashes re-verified after the run (all 10 match).
+Prompt variant **b** for every arm (the wired operator default);
+constrained retry **off**. Arms: v270, v247-control, v247-blend
+and v371 sampled fresh for this run (`demo.py` gained the three
+new sampler paths, recorded in each candidate package's
+BENCH_RESULTS.md); the v71 row is Run 4's, not re-run. The
+`operator_cases_v2/` set was not opened, sampled, or graded —
+it remains sealed. Full generations:
+`results-{arm}-opdev-b.json` / `results-{arm}-opblind-b.json`.
+
+### Dev, 6 cases
+
+| grade | v71 (Run 4) | v270 | v247-control | v247-blend | v371 |
+|---|---|---|---|---|---|
+| format | 6/6 | 6/6 | 5/6 | 6/6 | 6/6 |
+| content | 5/6 | 6/6 | 5/6 | 6/6 | 5/6 |
+| applies | 5/6 | 6/6 | 5/6 | 6/6 | 5/6 |
+| intent | 5/6 | 6/6 | 5/6 | 6/6 | 4/6 |
+| preservation | 5/6 | 6/6 | 5/6 | 6/6 | 4/6 |
+| yangson valid | 5/5 applied | 6/6 applied | 5/5 applied | 6/6 applied | 4/5 applied |
+
+### Blind, 4 cases
+
+| grade | v71 (Run 4) | v270 | v247-control | v247-blend | v371 |
+|---|---|---|---|---|---|
+| format | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| content | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| applies | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| intent | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| preservation | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| yangson valid | 3/3 applied | 4/4 applied | 4/4 applied | 4/4 applied | 4/4 applied |
+
+### What the failures were
+
+- **v270 and v247-blend are clean on both sets** — every case
+  applies, intends, preserves, and validates. Neither reproduces
+  v71's `l2vpn` xconnect misread (v71's sole failure in both
+  sets, dev-op-01 and blind-op-01).
+- **v247-control, dev 5/6:** one malformed reply — dev-op-05's
+  edit JSON has a bracket mismatch and does not parse (format
+  failure; the path and value inside were correct). Blind 4/4.
+- **v371, dev 5/6 applies but the weakest dev profile:** on
+  dev-op-01 it produced the correct xconnect path but omitted
+  the `keys` map, so the list entry cannot be selected; on
+  dev-op-04 the edit applied to the wrong leaf (the requested
+  ucse duplex change was not made) and the post-edit state was
+  the run's only yangson-**invalid** applied state. Blind 4/4.
+
+**Honest scope:** n = 6 dev / n = 4 blind — a single case is
+17–25 points, so this is a smoke-level comparison, not a
+ranking. Read narrowly: with the generic-example prompt, the
+plain-English weakness seen in Runs 1–2 is largely gone in the
+later checkpoints on these cases, and the residual failures are
+individual envelope slips (one unparseable reply, one dropped
+keys map, one wrong-leaf edit), not a systematic break. The
+sealed v2 set remains the place for an untargeted measurement.
+

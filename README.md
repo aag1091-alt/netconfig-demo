@@ -48,7 +48,10 @@ requested change):
   5/6 on fresh dev cases and 3/4 on the frozen blind set, vs 0/6
   and 0/4 for the raw prompt. Its one remaining failure in both
   sets is an extra `l2vpn` path segment on an xconnect case — see
-  RESULTS.md Run 4.
+  RESULTS.md Run 4. A cross-checkpoint comparison on the same
+  cases (RESULTS.md Run 6) found v270 and v247-blend clean on
+  both sets (6/6 dev, 4/4 blind, all grades), v247-control and
+  v371 at 5/6 dev / 4/4 blind with individual envelope slips.
 
 **Constrained retry (experimental, separately scored).**
 `demo.py --constrained-retry` adds one follow-up attempt for
@@ -73,7 +76,8 @@ NETCONFIG_SLM_HOME=/path/to/netconfig-slm \
   python demo.py --arm v71 [--batfish]
 ```
 
-Checkpoints: `v71` (the recommended default), `v98`, `v143`, `v270`
+Checkpoints: `v71` (the recommended default), `v98`, `v143`, `v270`,
+`v247-control`, `v247-blend`, `v371`
 — all published as subfolders of the model repo above. The benchmark
 the checkpoints are scored on is archived at
 [doi:10.5281/zenodo.24982529](https://doi.org/10.5281/zenodo.24982529).

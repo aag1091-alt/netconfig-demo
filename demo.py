@@ -64,6 +64,12 @@ ARMS = {
             ":train:0/sampler_weights/final",
     "v270": "tinker://d00ed6aa-7215-5986-98c5-d03eca6e4a0e"
             ":train:0/sampler_weights/final",
+    "v247-control": "tinker://5db7f07d-6399-5900-83ed-086f94567ea1"
+                    ":train:0/sampler_weights/final",
+    "v247-blend": "tinker://722ff824-e503-5d1b-af86-8ca73dadb273"
+                  ":train:0/sampler_weights/final",
+    "v371": "tinker://b84b32c1-3caf-5473-b2bd-62a9674de0d7"
+            ":train:0/sampler_weights/final",
 }
 
 # ------------------------------------------------- prompt variants (#458)
