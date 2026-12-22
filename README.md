@@ -1,5 +1,7 @@
 # NetConfig Demo — real-world tests of the published checkpoints
 
+[NetConfig research](https://www.avinashgosavi.com/netconfig/) by [Avinash Gosavi](https://www.avinashgosavi.com/about/) ([aag1091](https://huggingface.co/aag1091))
+
 Live, end-to-end tests of the published NetConfig checkpoints
 ([aag1091/netconfig-yang-inkling-2-mini](https://huggingface.co/aag1091/netconfig-yang-inkling-2-mini))
 on realistic device-edit scenarios, with the outcome graded — not the
